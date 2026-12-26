@@ -1,0 +1,87 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Belajar</title>
+<style>
+:root{--teal:#287d78;--ink:#253247;--muted:#64748b;--line:#e5e9ed;--bg:#fbfaf6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui, sans-serif}header{background:linear-gradient(120deg,#24384d,#287d78);color:white;padding:28px 18px}main{max-width:900px;margin:22px auto;padding:0 14px}.wrap{max-width:900px;margin:auto}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 5px 20px #2233440a}h1{font-size:clamp(27px,5vw,40px);margin:24px 0 8px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.subject,.topic,.answer,select,button{font:inherit}.subject,.topic,.answer,select{border:1px solid var(--line);border-radius:12px;background:white;padding:12px;color:var(--ink)}.subject{cursor:pointer;font-weight:700}.subject.active,.topic.active{border:2px solid var(--teal);background:#e7f3f0;color:#1e625e}.subject span{display:block;font-size:22px}.topics{display:flex;gap:8px;flex-wrap:wrap}.topic{border-radius:99px;cursor:pointer;font-size:13px}.topic.active{background:var(--teal);color:white}.primary{background:var(--teal);color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}.secondary{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}select{width:100%}.question{font-size:22px;font-weight:800;line-height:1.4;margin:20px 0}.answers{display:grid;gap:9px}.answer{cursor:pointer;text-align:left}.answer.correct{background:#e7f4e9;border-color:#58a66a}.answer.wrong{background:#f8e9e8;border-color:#d77b72}.answer:disabled{cursor:default}.feedback{display:none;margin-top:13px;padding:13px;border-radius:12px;line-height:1.5}.feedback.show{display:block}.good{background:#e7f4e9}.bad{background:#f8e9e8}.progress{height:8px;background:#edf0f2;border-radius:9px;overflow:hidden;margin:14px 0}.bar{height:100%;background:var(--teal);width:0}.hidden{display:none!important}.score{font-size:48px;color:var(--teal);font-weight:900}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.stats div{background:#f3f6f6;padding:12px 20px;border-radius:12px}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}@media(max-width:650px){.grid{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(3,1fr)}.question{font-size:19px}}
+</style></head><body>
+<header><div class="wrap"><b>✦ RUANG BELAJAR</b>　<span style="font-size:12px">KELAS 5 SD – 7 SMP</span><h1>Belajar pelan-pelan,<br>paham selangkah demi selangkah.</h1><p>Latihan interaktif Matematika, IPAS/MIPAS, Bahasa Indonesia, Bahasa Inggris, dan IPS. Pilih jawaban dan pelajari pembahasannya.</p></div></header>
+<main>
+<section id="setup">
+<div class="panel"><h2>Mulai belajar</h2><div class="grid">
+<div><label>Jenjang</label><select id="grade"><option>Kelas 5 SD</option><option>Kelas 6 SD</option><option>Kelas 7 SMP</option></select></div>
+<div><label>Jumlah soal</label><select id="count"><option>5</option><option selected>10</option><option>15</option></select></div>
+<div><label>Tingkat</label><select id="level"><option>Dasar</option><option selected>Campuran</option><option>Tantangan</option></select></div></div></div>
+<div class="panel"><h2>1. Pilih mata pelajaran</h2><div class="subjects" id="subjects">
+<button class="subject active" data-s="MTK"><span>🔢</span>Matematika</button><button class="subject" data-s="IPAS"><span>🌱</span>IPAS/MIPAS</button><button class="subject" data-s="BINDO"><span>📖</span>B. Indonesia</button><button class="subject" data-s="BING"><span>🌍</span>B. Inggris</button><button class="subject" data-s="IPS"><span>🗺️</span>IPS</button></div></div>
+<div class="panel"><h2>2. Pilih materi</h2><div class="topics" id="topics"></div><div class="row"><span class="muted" id="desc">Fokus: bilangan cacah, KPK, dan FPB.</span><button class="primary" id="start">Mulai kerjakan →</button></div></div>
+<div class="panel" style="background:#fff8e9"><b>Tips belajar:</b> Mulai dari bilangan cacah, lanjutkan ke KPK dan FPB. Setelah memilih jawaban, pembahasan akan muncul.</div></section>
+<section id="quiz" class="hidden"><div class="panel"><div class="row"><b id="meta"></b><b id="live">Benar: 0</b></div><div class="muted" id="topicLabel"></div><div class="progress"><div class="bar" id="bar"></div></div><div class="muted" id="num"></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="row"><button class="secondary" id="exit">Keluar</button><button class="primary" id="next" disabled>Soal berikutnya →</button></div></div></section>
+<section id="result" class="hidden"><div class="panel" style="text-align:center"><h2>Latihan selesai!</h2><div class="score" id="score">80</div><div class="muted">Nilai latihan</div><div class="stats"><div>Benar <b id="right"></b></div><div>Belum tepat <b id="wrong"></b></div><div>Total <b id="total"></b></div></div><p id="message"></p><button class="primary" id="again">Latihan lagi</button></div><div class="panel"><h2>Ulangi bagian ini</h2><div id="review" class="muted"></div></div></section>
+</main><footer>Ruang Belajar • Materi latihan dasar untuk pendampingan belajar.</footer>
+<script>
+const B={
+MTK:{
+"Bilangan cacah":[
+["Bilangan cacah yang paling kecil adalah …",["0","1","-1","10"],0,"Bilangan cacah dimulai dari 0, lalu 1, 2, 3, dan seterusnya."],
+["Nilai angka 7 pada 47.325 adalah …",["7","700","7.000","70.000"],2,"Angka 7 berada di tempat ribuan, jadi nilainya 7.000."],
+["Urutan dari yang terkecil adalah …",["305, 350, 503","350, 305, 503","503, 350, 305","305, 503, 350"],0,"Bandingkan dari nilai tempat terbesar. Urutannya 305, 350, 503."],
+["2.450 + 1.275 = …",["3.625","3.725","3.825","4.725"],1,"2.450 + 1.275 = 3.725."],
+["6.000 − 2.785 = …",["3.215","3.315","4.215","4.315"],0,"6.000 − 2.785 = 3.215."],
+["Tanda yang tepat: 8.409 … 8.490",[" > "," < "," = "," + "],1,"Ribuan dan ratusan sama. Puluhan 0 lebih kecil dari 9, jadi 8.409 < 8.490."],
+["Bilangan setelah 99.999 adalah …",["99.100","100.000","100.999","90.000"],1,"Setelah 99.999 adalah 100.000."],
+["125 × 4 = …",["400","450","500","550"],2,"125 × 4 = 500."]
+],
+"KPK":[
+["Kelipatan 4 yang benar adalah …",["4, 8, 12, 16","4, 6, 8, 10","4, 7, 10, 13","4, 8, 10, 12"],0,"Kelipatan 4: 4×1, 4×2, 4×3, 4×4, yaitu 4, 8, 12, 16."],
+["KPK dari 3 dan 4 adalah …",["7","9","12","16"],2,"Kelipatan 3: 3, 6, 9, 12. Kelipatan 4: 4, 8, 12. Yang sama terkecil adalah 12."],
+["KPK dari 4 dan 6 adalah …",["8","10","12","24"],2,"Kelipatan 4: 4, 8, 12, ... Kelipatan 6: 6, 12, ... KPK-nya 12."],
+["Lampu A berkedip tiap 5 detik dan B tiap 10 detik. Bersama lagi setelah …",["5 detik","10 detik","15 detik","20 detik"],1,"KPK 5 dan 10 adalah 10."]
+],
+"FPB":[
+["Faktor dari 12 adalah …",["1, 2, 3, 4, 6, 12","2, 4, 6, 8","1, 3, 5, 12","1, 2, 4, 8, 12"],0,"Faktor adalah pembagi yang tidak bersisa. Faktor 12: 1, 2, 3, 4, 6, 12."],
+["FPB dari 12 dan 18 adalah …",["3","6","9","12"],1,"Faktor 12: 1,2,3,4,6,12. Faktor 18: 1,2,3,6,9,18. Faktor persekutuan terbesar adalah 6."],
+["FPB dari 8 dan 20 adalah …",["2","4","5","8"],1,"Faktor 8: 1,2,4,8. Faktor 20: 1,2,4,5,10,20. FPB-nya 4."],
+["15 pensil dan 20 penghapus dibagi ke paket sama banyak tanpa sisa. Paket terbanyak adalah …",["3","4","5","10"],2,"FPB dari 15 dan 20 adalah 5, jadi bisa dibuat 5 paket."]
+],
+"Operasi hitung":[
+["24 × 5 = …",["100","110","120","130"],2,"24 × 5 = 120."],
+["144 ÷ 12 = …",["10","11","12","14"],2,"144 ÷ 12 = 12 karena 12 × 12 = 144."],
+["8 + 4 × 2 = …",["24","16","20","12"],1,"Kerjakan perkalian dahulu: 4×2=8, lalu 8+8=16."]
+]},
+IPAS:{
+"Makhluk hidup & ekosistem":[
+["Bagian tumbuhan yang menyerap air dari tanah adalah …",["Daun","Akar","Bunga","Buah"],1,"Akar menyerap air dan mineral dari tanah."],
+["Lebah mendapat nektar dan membantu penyerbukan bunga. Hubungan ini disebut …",["Mutualisme","Kompetisi","Predasi","Parasitisme"],0,"Keduanya diuntungkan, disebut simbiosis mutualisme."],
+["Rumput → belalang → katak. Konsumen pertama adalah …",["Rumput","Belalang","Katak","Jamur"],1,"Belalang memakan tumbuhan, jadi konsumen pertama."]
+],"Tubuh manusia":[
+["Organ yang memompa darah adalah …",["Paru-paru","Lambung","Jantung","Ginjal"],2,"Jantung memompa darah ke seluruh tubuh."],
+["Pertukaran oksigen dan karbon dioksida di paru-paru terjadi di …",["Alveolus","Kerongkongan","Tenggorokan","Diafragma"],0,"Pertukaran gas terjadi di alveolus."]
+],"Energi & perubahan":[
+["Panel surya mengubah cahaya matahari menjadi energi …",["Bunyi","Listrik","Gerak","Kimia"],1,"Panel surya mengubah energi cahaya menjadi listrik."],
+["Es yang dibiarkan di tempat hangat akan …",["Membeku","Mencair","Menguap langsung","Menyublim"],1,"Es menerima panas dan berubah dari padat menjadi cair."]
+]},
+BINDO:{"Ide pokok & teks":[
+["Ide pokok adalah …",["Gagasan utama paragraf","Kalimat terpanjang","Nama penulis","Contoh teks"],0,"Ide pokok adalah inti atau gagasan utama paragraf."],
+["Kalimat dengan huruf kapital yang tepat …",["andi tinggal di bandung.","Andi tinggal di Bandung.","Andi Tinggal di bandung.","andi Tinggal di Bandung."],1,"Huruf kapital digunakan pada awal kalimat dan nama tempat."],
+["Kata baku yang tepat adalah …",["Apotik","Apotek","Apoték","Apotick"],1,"Bentuk baku adalah apotek."]
+]},
+BING:{"Vocabulary & simple sentences":[
+["What is the English word for 'buku'?",["Table","Book","Chair","Bag"],1,"Book berarti buku."],
+["Choose the correct sentence.",["She are happy.","She am happy.","She is happy.","She be happy."],2,"Untuk subjek she, to be yang tepat adalah is."],
+["'Good morning' is usually used in the …",["Morning","Afternoon","Evening","Night"],0,"Good morning digunakan pada pagi hari."]
+]},
+IPS:{"Geografi & kegiatan ekonomi":[
+["Kegiatan menghasilkan barang atau jasa disebut …",["Konsumsi","Produksi","Distribusi","Transportasi"],1,"Produksi adalah kegiatan menghasilkan barang atau jasa."],
+["Orang yang menggunakan barang atau jasa disebut …",["Produsen","Distributor","Konsumen","Eksportir"],2,"Konsumen adalah pihak yang memakai barang atau jasa."],
+["Arah di antara utara dan timur adalah …",["Barat laut","Tenggara","Timur laut","Barat daya"],2,"Timur laut berada di antara utara dan timur."]
+]}
+};
+let s="MTK",t="Bilangan cacah",qs=[],i=0,score=0,done=false,miss=[];
+const $=x=>document.getElementById(x), names={MTK:"Matematika",IPAS:"IPAS / MIPAS",BINDO:"Bahasa Indonesia",BING:"Bahasa Inggris",IPS:"IPS"};
+function topics(){ $("topics").innerHTML="";Object.keys(B[s]).forEach(x=>{let b=document.createElement("button");b.className="topic"+(x===t?" active":"");b.textContent=x;b.onclick=()=>{t=x;topics()};$("topics").append(b)});$("desc").textContent=s==="MTK"?"Fokus utama: bilangan cacah, KPK, FPB, dan operasi hitung.":"Pilih materi lalu kerjakan soal pilihan ganda."}
+document.querySelectorAll(".subject").forEach(b=>b.onclick=()=>{s=b.dataset.s;document.querySelectorAll(".subject").forEach(x=>x.classList.toggle("active",x===b));t=Object.keys(B[s])[0];topics()});topics();
+$("start").onclick=()=>{let all=B[s][t];qs=Array.from({length:+$("count").value},(_,n)=>all[n%all.length]).sort(()=>Math.random()-.5);i=0;score=0;miss=[];$("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("meta").textContent=names[s]+" • "+$("grade").value;$("topicLabel").textContent=t;show()};
+function show(){done=false;let q=qs[i];$("num").textContent=`SOAL ${i+1} DARI ${qs.length}`;$("question").textContent=q[0];$("bar").style.width=100*i/qs.length+"%";$("live").textContent="Benar: "+score;$("feedback").className="feedback";$("next").disabled=true;$("next").textContent=i===qs.length-1?"Lihat hasil →":"Soal berikutnya →";$("answers").innerHTML="";q[1].forEach((a,n)=>{let b=document.createElement("button");b.className="answer";let letter=document.createElement("b");letter.textContent="ABCD"[n]+". ";b.append(letter,document.createTextNode(a));b.onclick=()=>choose(n);$("answers").append(b)})}
+function choose(n){if(done)return;done=true;let q=qs[i],ok=n===q[2];if(ok)score++;else miss.push(q);[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");if(j===n&&!ok)b.classList.add("wrong")});$("feedback").className="feedback show "+(ok?"good":"bad");$("feedback").innerHTML="<b>"+(ok?"✓ Benar!":"Belum tepat, ayo pelajari.")+"</b><br>"+q[3];$("live").textContent="Benar: "+score;$("next").disabled=false;$("bar").style.width=100*(i+1)/qs.length+"%"}
+$("next").onclick=()=>{if(!done)return;if(++i<qs.length)show();else finish()};
+function finish(){let n=qs.length,v=Math.round(score/n*100);$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("score").textContent=v;$("right").textContent=score;$("wrong").textContent=n-score;$("total").textContent=n;$("message").textContent=v>=90?"Hebat sekali! Pemahamanmu sangat baik.":v>=70?"Bagus! Pelajari lagi bagian yang belum tepat.":"Tetap semangat. Ulangi materi pelan-pelan lalu coba lagi.";$("review").innerHTML=miss.length?miss.map((q,j)=>`<p><b>${j+1}. ${q[0]}</b><br>${q[3]}</p>`).join(""):"Semua jawaban benar. Pertahankan!";window.scrollTo(0,0)}
+$("exit").onclick=()=>{$("quiz").classList.add("hidden");$("setup").classList.remove("hidden")};$("again").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");window.scrollTo(0,0)};
+</script></body></html>
